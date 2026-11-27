@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Garden for Pwince 🌷</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(circle at top, #202344, #0b0d1c 65%, #05060d);
+  color: #f5eaff;
+  min-height: 100vh;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .6;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#b9a8ff 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 20px 30px, 70px 100px;
+}
+
+.moon {
+  position: fixed;
+  top: 35px;
+  right: 40px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #fff1c9;
+  box-shadow: 0 0 35px #ffe7ad66;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  padding: 80px 22px 60px;
+  margin: auto;
+}
+
+h1 {
+  color: #f6d9ff;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: normal;
+  text-shadow: 0 0 20px #c18bff44;
+}
+
+.subtitle {
+  color: #c7bddf;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.main-btn {
+  background: #c49bfa;
+  color: #171224;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 1rem;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #c49bfa55;
+}
+
+#garden {
+  display: none;
+  margin-top: 45px;
+}
+
+.flower-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 35px auto;
+}
+
+.flower-card {
+  width: 125px;
+  min-height: 180px;
+  cursor: pointer;
+  transition: transform .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flower-card:hover {
+  transform: translateY(-8px);
+}
+
+.flower {
+  position: relative;
+  width: 100px;
+  height: 115px;
+  margin: auto;
+  filter: drop-shadow(0 0 12px #e5a7ff33);
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.flower-card:nth-child(2) .flower { animation-delay: .5s; }
+.flower-card:nth-child(3) .flower { animation-delay: 1s; }
+.flower-card:nth-child(4) .flower { animation-delay: .3s; }
+.flower-card:nth-child(5) .flower { animation-delay: 1.3s; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.petal {
+  position: absolute;
+  width: 35px;
+  height: 48px;
+  border-radius: 50% 50% 45% 45%;
+  left: 32px;
+  top: 15px;
+  transform-origin: center 35px;
+  background: #db9dff;
+  box-shadow: inset 0 -5px 10px #8b54ba44;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-15px); }
+.petal:nth-child(2) { transform: rotate(72deg) translateY(-15px); }
+.petal:nth-child(3) { transform: rotate(144deg) translateY(-15px); }
+.petal:nth-child(4) { transform: rotate(216deg) translateY(-15px); }
+.petal:nth-child(5) { transform: rotate(288deg) translateY(-15px); }
+
+.flower-card:nth-child(2) .petal { background: #ff9ecb; }
+.flower-card:nth-child(3) .petal { background: #a9b5ff; }
+.flower-card:nth-child(4) .petal { background: #ffd1a6; }
+.flower-card:nth-child(5) .petal { background: #d6a8ff; }
+
+.center {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #ffdf8e;
+  border-radius: 50%;
+  left: 37px;
+  top: 38px;
+  box-shadow: 0 0 15px #ffe39c;
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 75px;
+  background: #588f71;
+  left: 48px;
+  top: 67px;
+  border-radius: 5px;
+}
+
+.leaf {
+  position: absolute;
+  width: 27px;
+  height: 15px;
+  background: #5da57b;
+  border-radius: 100% 0 100% 0;
+  top: 105px;
+  left: 25px;
+  transform: rotate(-25deg);
+}
+
+.leaf.right {
+  left: 50px;
+  top: 120px;
+  transform: rotate(65deg);
+}
+
+.flower-label {
+  color: #e5d3ff;
+  font-size: .92rem;
+  margin-top: 16px;
+}
+
+.discovered {
+  color: #9ed9bd;
+}
+
+.counter {
+  color: #c9b7e9;
+  margin: 20px 0;
+}
+
+#finalBtn {
+  display: none;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: #060712eF;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup {
+  width: min(480px, 100%);
+  padding: 32px 24px;
+  background: linear-gradient(160deg, #292444, #151629);
+  border: 1px solid #ad88dc55;
+  border-radius: 22px;
+  box-shadow: 0 0 40px #a77be522;
+  animation: appear .3s ease;
+  margin: auto;
+}
+
+@keyframes appear {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup h2 {
+  color: #e8baff;
+  font-weight: normal;
+}
+
+.popup p {
+  line-height: 1.9;
+  color: #eee2ff;
+  font-size: 1.05rem;
+}
+
+.close-btn {
+  margin-top: 20px;
+  background: #b58be6;
+  color: #151022;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 25px;
+}
+
+#letter p {
+  text-align: left;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: right !important;
+  color: #e6baff !important;
+  margin-top: 30px;
+}
+
+.footer {
+  color: #8d85a9;
+  margin-top: 55px;
+  font-size: .85rem;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-top: 75px;
+  }
+
+  .flower-grid {
+    gap: 15px;
+  }
+
+  .flower-card {
+    width: 105px;
+  }
+
+  .moon {
+    width: 48px;
+    height: 48px;
+    top: 18px;
+    right: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="container">
+
+<section id="intro">
+  <h1>For My Pwince 🌷</h1>
+  <p class="subtitle">
+    I made you something.<br>
+    Don't get too excited though. It's not like I put that much effort into it.
+    <br>...Actually, I did. But let's not discuss that.
+  </p>
+
+  <button class="main-btn" onclick="enterGarden()">Enter My Garden</button>
+</section>
+
+<section id="garden">
+
+  <h1>A Little Garden</h1>
+  <p class="subtitle">
+    Five flowers. Five things I have to say.<br>
+    And before you start feeling special... just behave.
+  </p>
+
+  <div class="flower-grid">
+
+    <div class="flower-card" onclick="openFlower(0)">
+      <div class="flower">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="center"></div>
+        <div class="stem"></div><div class="leaf"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="flower-label" id="label0">Flower I</div>
+    </div>
+
+    <div class="flower-card" onclick="openFlower(1)">
+      <div class="flower">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="center"></div>
+        <div class="stem"></div><div class="leaf"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="flower-label" id="label1">Flower II</div>
+    </div>
+
+    <div class="flower-card" onclick="openFlower(2)">
+      <div class="flower">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="center"></div>
+        <div class="stem"></div><div class="leaf"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="flower-label" id="label2">Flower III</div>
+    </div>
+
+    <div class="flower-card" onclick="openFlower(3)">
+      <div class="flower">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="center"></div>
+        <div class="stem"></div><div class="leaf"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="flower-label" id="label3">Flower IV</div>
+    </div>
+
+    <div class="flower-card" onclick="openFlower(4)">
+      <div class="flower">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="center"></div>
+        <div class="stem"></div><div class="leaf"></div>
+        <div class="leaf right"></div>
+      </div>
+      <div class="flower-label" id="label4">Flower V</div>
+    </div>
+
+  </div>
+
+  <p class="counter" id="counter">You've discovered 0 of 5 flowers.</p>
+
+  <button class="main-btn" id="finalBtn" onclick="showFinal()">
+    A Final Thing...
+  </button>
+
+</section>
+
+<div class="overlay" id="popup" onclick="outsideClose(event)">
+  <div class="popup">
+    <h2 id="popupTitle"></h2>
+    <p id="popupMessage"></p>
+    <button class="close-btn" onclick="closePopup()">Close flower 🌷</button>
+  </div>
+</div>
+
+<div class="overlay" id="finalPopup" onclick="outsideFinalClose(event)">
+  <div class="popup" id="letter">
+    <h2>To My Pwince 💌</h2>
+
+    <p>
+I would bring you actual flowers, but knowing you, you'd probably start interrogating me about why I chose those particular ones, so I decided to take my chances with technology. 😭 Besides, ordinary flowers eventually die, and I wasn't really interested in giving you something that disappears after a few days. So I sat here, using my questionable technical abilities and an unreasonable amount of time, creating something that would always be yours. Something you could open whenever you're bored, whenever you miss me (which I strongly advise you to do frequently), or whenever you need a reminder that somewhere out here is a man who might just be a little too fond of you. And honestly, if I keep talking about you this way, people are going to start asking when we will soft launch or hard launch ionoo😭😭, and I fear I may not have the strongest defence. Anyway, consider this your very unofficial application for the position of favourite person, flower supplier, personal headache and possibly a lifetime appointment in your heart. Salary negotiable. Love, however, is looking increasingly non-negotiable.
+    </p>
+
+    <p>
+      Please don't let this application go unanswered. I have references. I am the reference.
+    </p>
+
+    <p class="signature">
+      — Your favourite headache.
+    </p>
+
+    <button class="close-btn" onclick="closeFinal()">Close letter</button>
+  </div>
+</div>
+
+<p class="footer">
+  Made with an unreasonable amount of effort and absolutely no shame.
+</p>
+
+</div>
+
+<script>
+const messages = [
+  {
+    title: "The allegations 🌷",
+    message: "I was going to say something nice about you, but I remembered you have a reputation to maintain. So I'll keep this brief. You're tolerable. On certain days. Under very specific circumstances. Don't let this information reach your head."
+  },
+  {
+    title: "Your little trouble 🌸",
+    message: "I genuinely believe you were designed to test people's patience. Your attitude, your little disappearing acts, the way you can turn a perfectly normal conversation into an entire situation. But if I'm being honest, I wouldn't trade your ridiculous self for someone easier. I suppose you've grown on me. Annoyingly."
+  },
+  {
+    title: "The missing person report 🌼",
+    message: "Your recent disappearance has been noted by the relevant authorities. The investigation is ongoing, although we suspect examinations, exhaustion, and your naturally suspicious commitment to vanishing. In all seriousness, I know you have a lot going on. I hope your exams go well. No pressure to reply to this; just go handle your business, genius."
+  },
+  {
+    title: "A minor confession 🌷",
+    message: "I make fun of you quite a lot, which is unfortunate because I actually have a soft spot for you. A rather embarrassing one, if we're being precise. But don't get excited. I have a reputation to maintain, and you're already difficult enough."
+  },
+  {
+    title: "Don't get used to this 🌙",
+    message: "In all seriousness, I hope your exams go well, I hope you find reasons to smile even on the exhausting days, and I hope life is a little kinder to you than you are to my patience. You deserve good things, Pwince. And yes, that was a genuinely nice thing to say. Please don't make a big deal out of it."
+  }
+];
+
+let discovered = new Set();
+
+function enterGarden() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("garden").style.display = "block";
+}
+
+function openFlower(i) {
+  // Flowers can be reopened anytime.
+  // Progress counts each flower only once.
+  if (!discovered.has(i)) {
+    discovered.add(i);
+    document.getElementById("label" + i).classList.add("discovered");
+    document.getElementById("label" + i).innerHTML =
+      ["Flower I ✓", "Flower II ✓", "Flower III ✓", "Flower IV ✓", "Flower V ✓"][i];
+
+    document.getElementById("counter").textContent =
+      "You've discovered " + discovered.size + " of 5 flowers.";
+
+    if (discovered.size === 5) {
+      document.getElementById("finalBtn").style.display = "inline-block";
+    }
+  }
+
+  document.getElementById("popupTitle").textContent = messages[i].title;
+  document.getElementById("popupMessage").textContent = messages[i].message;
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function outsideClose(event) {
+  if (event.target.id === "popup") closePopup();
+}
+
+function showFinal() {
+  document.getElementById("finalPopup").style.display = "flex";
+}
+
+function closeFinal() {
+  document.getElementById("finalPopup").style.display = "none";
+}
+
+function outsideFinalClose(event) {
+  if (event.target.id === "finalPopup") closeFinal();
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePopup();
+    closeFinal();
+  }
+});
+</script>
+
+</body>
+</html>
